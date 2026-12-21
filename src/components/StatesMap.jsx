@@ -37,13 +37,18 @@ const GEO_URLS = {
   BR: 'https://cdn.jsdelivr.net/gh/codeforgermany/click_that_hood@main/public/data/brazil-states.geojson',
   AU: 'https://cdn.jsdelivr.net/gh/codeforgermany/click_that_hood@main/public/data/australia.geojson',
   AR: `${import.meta.env.BASE_URL}data/argentina-provinces.geojson`,
-  PH: `${import.meta.env.BASE_URL}data/philippines-regions.geojson`,
+  PH: `${import.meta.env.BASE_URL}data/philippines-provinces.geojson`,
   IN: `${import.meta.env.BASE_URL}data/india-states.geojson`,
   MY: 'https://cdn.jsdelivr.net/gh/codeforgermany/click_that_hood@main/public/data/malaysia.geojson',
   ID: `${import.meta.env.BASE_URL}data/indonesia-provinces.geojson`,
   NG: `${import.meta.env.BASE_URL}data/nigeria-states.geojson`,
   ZA: `${import.meta.env.BASE_URL}data/south-africa-provinces.geojson`,
 }
+
+// Auto-zoom floor in degrees. Tighter than WorldMap's country defaults so small
+// provinces (Camiguin, Metro Manila) are legible, but wide enough that the
+// surrounding provinces still give away where you are.
+const MIN_AUTO_SPAN = 6
 
 // Module-level cache — GeoJSON shouldn't refetch between quiz rounds.
 const featureCache = {}
@@ -145,6 +150,7 @@ function StatesMap({ state, showCapitalMarker = false }) {
     <WorldMap
       features={features || undefined}
       targetFeature={targetFeature}
+      minAutoSpan={MIN_AUTO_SPAN}
       capitalCoords={showCapitalMarker ? state.capitalCoords : undefined}
     />
   )

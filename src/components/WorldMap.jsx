@@ -27,6 +27,15 @@ const MICRO_THRESHOLD_DEG = 2
 // with a 10° bounding box gets a 25° viewport — you always see neighbors.
 const FRAME_PADDING = 2.5
 
+// Auto-zoom span for a target whose larger bbox side is `naturalMax` degrees.
+// `minSpan` overrides the country-sized floors above (StatesMap passes a
+// tighter one, since provinces are far smaller than countries).
+function autoZoomSpan(naturalMax, minSpan) {
+  const floor =
+    minSpan ?? (naturalMax < MICRO_THRESHOLD_DEG ? MIN_SPAN_MICRO : MIN_SPAN_NORMAL)
+  return clamp(naturalMax * FRAME_PADDING, floor, 160)
+}
+
 // User-zoom clamp (manual pinch / wheel / buttons).
 const MIN_USER_SPAN = 1.5 // closest zoom-in (street-level roughly)
 const MAX_USER_SPAN = 360 // full world view
@@ -150,6 +159,7 @@ function WorldMap({
   capitalCoords,
   features: externalFeatures,
   targetFeature: externalTargetFeature,
+  minAutoSpan,
 }) {
   const [loadedFeatures, setLoadedFeatures] = useState(cachedFeatures)
   const features = externalFeatures ?? loadedFeatures
@@ -270,9 +280,7 @@ function WorldMap({
       const cLon = capitalCoords ? capitalCoords[1] : primary.cx
       const cLat = capitalCoords ? capitalCoords[0] : primary.cy
       const naturalMax = Math.max(primary.lonSpan, primary.latSpan)
-      const minSpan =
-        naturalMax < MICRO_THRESHOLD_DEG ? MIN_SPAN_MICRO : MIN_SPAN_NORMAL
-      const span = clamp(naturalMax * FRAME_PADDING, minSpan, 160)
+      const span = autoZoomSpan(naturalMax, minAutoSpan)
 
       animateTo(
         { ...view },
@@ -598,14 +606,12 @@ function WorldMap({
           const cLon = capitalCoords ? capitalCoords[1] : primary.cx
           const cLat = capitalCoords ? capitalCoords[0] : primary.cy
           const naturalMax = Math.max(primary.lonSpan, primary.latSpan)
-          const minSpan =
-            naturalMax < MICRO_THRESHOLD_DEG ? MIN_SPAN_MICRO : MIN_SPAN_NORMAL
           animateTo(
             { ...view },
             {
               cx: cLon,
               cy: clamp(cLat, -MAX_LAT, MAX_LAT),
-              span: clamp(naturalMax * FRAME_PADDING, minSpan, 160),
+              span: autoZoomSpan(naturalMax, minAutoSpan),
             },
             500
           )
@@ -616,7 +622,7 @@ function WorldMap({
       }
     }
     animateTo({ ...view }, DEFAULT_VIEW, 500)
-  }, [animateTo, cancelAnimation, targetFeature, capitalCoords, view])
+  }, [animateTo, cancelAnimation, targetFeature, capitalCoords, minAutoSpan, view])
 
   if (!features) {
     return (
