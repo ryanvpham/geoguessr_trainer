@@ -6,10 +6,8 @@
 //   - Argentina's 23 provinces + Buenos Aires City (CABA)
 //   - Brazil's 26 states + Federal District
 //   - Australia's 6 states + 2 territories
-//   - Philippines: the 17 administrative regions (not the 81 provinces) —
-//     regions are the natural quiz unit, similar to Brazil/Argentina sizes
-//     and how Filipinos identify location. Codes use the unofficial
-//     "PH-RNN" pattern since regions don't have ISO 3166-2 codes.
+//   - Philippines' 82 provinces (current, incl. the 2022 Maguindanao split)
+//     + Metro Manila
 //   - India's 28 states + 8 union territories (geoBoundaries ADM1, current
 //     boundaries — incl. Arunachal Pradesh, Ladakh, and the merged DNH&DD UT)
 //   - Malaysia's 13 states + KL & Putrajaya federal territories (no Labuan)
@@ -198,27 +196,111 @@ export const allStates = [
   { name: 'Australian Capital Territory', code: 'AU-ACT', countryCode: 'AU', capital: 'Canberra',   capitalCoords: [-35.2809, 149.1300], aliases: ['ACT'] },
   { name: 'Northern Territory',           code: 'AU-NT',  countryCode: 'AU', capital: 'Darwin',     capitalCoords: [-12.4634, 130.8456], aliases: ['NT'] },
 
-  // --- Philippines (17 administrative regions) ---
-  // "Regional center" rather than "capital" since regions aren't constitutionally
-  // capital-having entities, but the matcher key is still `capital` for parity.
-  // Region codes are unofficial PH-Rnn (no ISO 3166-2 standard for regions).
-  { name: 'Ilocos Region',                    code: 'PH-R01', countryCode: 'PH', capital: 'San Fernando',  capitalCoords: [16.6160, 120.3196], aliases: ['Region I', 'Ilocos'] },
-  { name: 'Cagayan Valley',                   code: 'PH-R02', countryCode: 'PH', capital: 'Tuguegarao',    capitalCoords: [17.6132, 121.7270], aliases: ['Region II'] },
-  { name: 'Central Luzon',                    code: 'PH-R03', countryCode: 'PH', capital: 'San Fernando',  capitalCoords: [15.0306, 120.6840], aliases: ['Region III'] },
-  { name: 'Calabarzon',                       code: 'PH-R4A', countryCode: 'PH', capital: 'Calamba',       capitalCoords: [14.2117, 121.1653], aliases: ['CALABARZON', 'Region IV-A', 'Region IVA'] },
-  { name: 'Mimaropa',                         code: 'PH-R4B', countryCode: 'PH', capital: 'Calapan',       capitalCoords: [13.4118, 121.1803], aliases: ['MIMAROPA', 'Region IV-B', 'Region IVB', 'Southwestern Tagalog Region'] },
-  { name: 'Bicol',                            code: 'PH-R05', countryCode: 'PH', capital: 'Legazpi',       capitalCoords: [13.1391, 123.7438], aliases: ['Region V', 'Bicol Region'] },
-  { name: 'Western Visayas',                  code: 'PH-R06', countryCode: 'PH', capital: 'Iloilo City',   capitalCoords: [10.7202, 122.5621], aliases: ['Region VI'] },
-  { name: 'Central Visayas',                  code: 'PH-R07', countryCode: 'PH', capital: 'Cebu City',     capitalCoords: [10.3157, 123.8854], aliases: ['Region VII'] },
-  { name: 'Eastern Visayas',                  code: 'PH-R08', countryCode: 'PH', capital: 'Tacloban',      capitalCoords: [11.2421, 125.0046], aliases: ['Region VIII'] },
-  { name: 'Zamboanga Peninsula',              code: 'PH-R09', countryCode: 'PH', capital: 'Pagadian',      capitalCoords: [7.8257, 123.4366],  aliases: ['Region IX'] },
-  { name: 'Northern Mindanao',                code: 'PH-R10', countryCode: 'PH', capital: 'Cagayan de Oro', capitalCoords: [8.4542, 124.6319], aliases: ['Region X'] },
-  { name: 'Davao Region',                     code: 'PH-R11', countryCode: 'PH', capital: 'Davao City',    capitalCoords: [7.1907, 125.4553],  aliases: ['Region XI', 'Davao'] },
-  { name: 'Soccsksargen',                     code: 'PH-R12', countryCode: 'PH', capital: 'Koronadal',     capitalCoords: [6.5031, 124.8472],  aliases: ['SOCCSKSARGEN', 'Region XII'] },
-  { name: 'Caraga',                           code: 'PH-R13', countryCode: 'PH', capital: 'Butuan',        capitalCoords: [8.9492, 125.5436],  aliases: ['Region XIII', 'Caraga Region'] },
-  { name: 'Bangsamoro',                       code: 'PH-BAR', countryCode: 'PH', capital: 'Cotabato City', capitalCoords: [7.2236, 124.2452],  aliases: ['BARMM', 'ARMM', 'Bangsamoro Autonomous Region in Muslim Mindanao', 'Autonomous Region in Muslim Mindanao'] },
-  { name: 'Cordillera Administrative Region', code: 'PH-CAR', countryCode: 'PH', capital: 'Baguio',        capitalCoords: [16.4023, 120.5960], aliases: ['CAR', 'Cordillera Region', 'Cordillera'] },
-  { name: 'Metro Manila',                     code: 'PH-NCR', countryCode: 'PH', capital: 'Manila',        capitalCoords: [14.5995, 120.9842], aliases: ['NCR', 'National Capital Region'] },
+  // --- Philippines (82 provinces + Metro Manila) ---
+  // Grouped by administrative region. Metro Manila isn't a province (it's the
+  // National Capital Region, outside every province) but is included so the
+  // map has no hole; its code uses ISO's PH-00 region code.
+  // Ilocos Region
+  { name: 'Ilocos Norte',          code: 'PH-ILN', countryCode: 'PH', capital: 'Laoag',                  capitalCoords: [18.1978, 120.5936] },
+  { name: 'Ilocos Sur',            code: 'PH-ILS', countryCode: 'PH', capital: 'Vigan',                  capitalCoords: [17.5747, 120.3869] },
+  { name: 'La Union',              code: 'PH-LUN', countryCode: 'PH', capital: 'San Fernando',           capitalCoords: [16.6160, 120.3196] },
+  { name: 'Pangasinan',            code: 'PH-PAN', countryCode: 'PH', capital: 'Lingayen',               capitalCoords: [16.0218, 120.2319] },
+  // Cagayan Valley
+  { name: 'Batanes',               code: 'PH-BTN', countryCode: 'PH', capital: 'Basco',                  capitalCoords: [20.4487, 121.9702] },
+  { name: 'Cagayan',               code: 'PH-CAG', countryCode: 'PH', capital: 'Tuguegarao',             capitalCoords: [17.6132, 121.7270] },
+  { name: 'Isabela',               code: 'PH-ISA', countryCode: 'PH', capital: 'Ilagan',                 capitalCoords: [17.1485, 121.8892] },
+  { name: 'Nueva Vizcaya',         code: 'PH-NUV', countryCode: 'PH', capital: 'Bayombong',              capitalCoords: [16.4812, 121.1497] },
+  { name: 'Quirino',               code: 'PH-QUI', countryCode: 'PH', capital: 'Cabarroguis',            capitalCoords: [16.5122, 121.5206] },
+  // Cordillera Administrative Region
+  { name: 'Abra',                  code: 'PH-ABR', countryCode: 'PH', capital: 'Bangued',                capitalCoords: [17.5965, 120.6179] },
+  { name: 'Apayao',                code: 'PH-APA', countryCode: 'PH', capital: 'Kabugao',                capitalCoords: [18.0231, 121.1840] },
+  { name: 'Benguet',               code: 'PH-BEN', countryCode: 'PH', capital: 'La Trinidad',            capitalCoords: [16.4550, 120.5876] },
+  { name: 'Ifugao',                code: 'PH-IFU', countryCode: 'PH', capital: 'Lagawe',                 capitalCoords: [16.8013, 121.1244] },
+  { name: 'Kalinga',               code: 'PH-KAL', countryCode: 'PH', capital: 'Tabuk',                  capitalCoords: [17.4189, 121.4443] },
+  { name: 'Mountain Province',     code: 'PH-MOU', countryCode: 'PH', capital: 'Bontoc',                 capitalCoords: [17.0872, 120.9756] },
+  // Central Luzon
+  { name: 'Aurora',                code: 'PH-AUR', countryCode: 'PH', capital: 'Baler',                  capitalCoords: [15.7589, 121.5623] },
+  { name: 'Bataan',                code: 'PH-BAN', countryCode: 'PH', capital: 'Balanga',                capitalCoords: [14.6761, 120.5361] },
+  { name: 'Bulacan',               code: 'PH-BUL', countryCode: 'PH', capital: 'Malolos',                capitalCoords: [14.8433, 120.8114] },
+  { name: 'Nueva Ecija',           code: 'PH-NUE', countryCode: 'PH', capital: 'Palayan',                capitalCoords: [15.5415, 121.0848] },
+  { name: 'Pampanga',              code: 'PH-PAM', countryCode: 'PH', capital: 'San Fernando',           capitalCoords: [15.0306, 120.6840] },
+  { name: 'Tarlac',                code: 'PH-TAR', countryCode: 'PH', capital: 'Tarlac City',            capitalCoords: [15.4869, 120.5900] },
+  { name: 'Zambales',              code: 'PH-ZMB', countryCode: 'PH', capital: 'Iba',                    capitalCoords: [15.3276, 119.9780] },
+  // Metro Manila (National Capital Region)
+  { name: 'Metro Manila',          code: 'PH-00',  countryCode: 'PH', capital: 'Manila',                 capitalCoords: [14.5995, 120.9842], aliases: ['NCR', 'National Capital Region', 'Manila'] },
+  // Calabarzon
+  { name: 'Batangas',              code: 'PH-BTG', countryCode: 'PH', capital: 'Batangas City',          capitalCoords: [13.7565, 121.0583] },
+  { name: 'Cavite',                code: 'PH-CAV', countryCode: 'PH', capital: 'Trece Martires',         capitalCoords: [14.2806, 120.8664] },
+  { name: 'Laguna',                code: 'PH-LAG', countryCode: 'PH', capital: 'Santa Cruz',             capitalCoords: [14.2814, 121.4161] },
+  { name: 'Quezon',                code: 'PH-QUE', countryCode: 'PH', capital: 'Lucena',                 capitalCoords: [13.9314, 121.6172] },
+  { name: 'Rizal',                 code: 'PH-RIZ', countryCode: 'PH', capital: 'Antipolo',               capitalCoords: [14.5870, 121.1759] },
+  // Mimaropa
+  { name: 'Marinduque',            code: 'PH-MAD', countryCode: 'PH', capital: 'Boac',                   capitalCoords: [13.4460, 121.8400] },
+  { name: 'Occidental Mindoro',    code: 'PH-MDC', countryCode: 'PH', capital: 'Mamburao',               capitalCoords: [13.2235, 120.5960], aliases: ['Mindoro Occidental'] },
+  { name: 'Oriental Mindoro',      code: 'PH-MDR', countryCode: 'PH', capital: 'Calapan',                capitalCoords: [13.4118, 121.1803], aliases: ['Mindoro Oriental'] },
+  { name: 'Palawan',               code: 'PH-PLW', countryCode: 'PH', capital: 'Puerto Princesa',        capitalCoords: [9.7392, 118.7353] },
+  { name: 'Romblon',               code: 'PH-ROM', countryCode: 'PH', capital: 'Romblon',                capitalCoords: [12.5751, 122.2708] },
+  // Bicol
+  { name: 'Albay',                 code: 'PH-ALB', countryCode: 'PH', capital: 'Legazpi',                capitalCoords: [13.1391, 123.7438] },
+  { name: 'Camarines Norte',       code: 'PH-CAN', countryCode: 'PH', capital: 'Daet',                   capitalCoords: [14.1122, 122.9553] },
+  { name: 'Camarines Sur',         code: 'PH-CAS', countryCode: 'PH', capital: 'Pili',                   capitalCoords: [13.5542, 123.2752], aliases: ['CamSur'] },
+  { name: 'Catanduanes',           code: 'PH-CAT', countryCode: 'PH', capital: 'Virac',                  capitalCoords: [13.5848, 124.2374] },
+  { name: 'Masbate',               code: 'PH-MAS', countryCode: 'PH', capital: 'Masbate City',           capitalCoords: [12.37, 123.6204] },
+  { name: 'Sorsogon',              code: 'PH-SOR', countryCode: 'PH', capital: 'Sorsogon City',          capitalCoords: [12.9742, 124.0058] },
+  // Western Visayas
+  { name: 'Aklan',                 code: 'PH-AKL', countryCode: 'PH', capital: 'Kalibo',                 capitalCoords: [11.7086, 122.3648] },
+  { name: 'Antique',               code: 'PH-ANT', countryCode: 'PH', capital: 'San Jose de Buenavista', capitalCoords: [10.7432, 121.9410] },
+  { name: 'Capiz',                 code: 'PH-CAP', countryCode: 'PH', capital: 'Roxas City',             capitalCoords: [11.5853, 122.7511] },
+  { name: 'Guimaras',              code: 'PH-GUI', countryCode: 'PH', capital: 'Jordan',                 capitalCoords: [10.6588, 122.5966] },
+  { name: 'Iloilo',                code: 'PH-ILI', countryCode: 'PH', capital: 'Iloilo City',            capitalCoords: [10.7202, 122.5621] },
+  // Negros Island Region
+  { name: 'Negros Occidental',     code: 'PH-NEC', countryCode: 'PH', capital: 'Bacolod',                capitalCoords: [10.6765, 122.9509] },
+  { name: 'Negros Oriental',       code: 'PH-NER', countryCode: 'PH', capital: 'Dumaguete',              capitalCoords: [9.3068, 123.3054] },
+  { name: 'Siquijor',              code: 'PH-SIG', countryCode: 'PH', capital: 'Siquijor',               capitalCoords: [9.2130, 123.5150] },
+  // Central Visayas
+  { name: 'Bohol',                 code: 'PH-BOH', countryCode: 'PH', capital: 'Tagbilaran',             capitalCoords: [9.6475, 123.8556] },
+  { name: 'Cebu',                  code: 'PH-CEB', countryCode: 'PH', capital: 'Cebu City',              capitalCoords: [10.3157, 123.8854] },
+  // Eastern Visayas
+  { name: 'Biliran',               code: 'PH-BIL', countryCode: 'PH', capital: 'Naval',                  capitalCoords: [11.5611, 124.3956] },
+  { name: 'Eastern Samar',         code: 'PH-EAS', countryCode: 'PH', capital: 'Borongan',               capitalCoords: [11.6077, 125.4319] },
+  { name: 'Leyte',                 code: 'PH-LEY', countryCode: 'PH', capital: 'Tacloban',               capitalCoords: [11.2421, 125.0046] },
+  { name: 'Northern Samar',        code: 'PH-NSA', countryCode: 'PH', capital: 'Catarman',               capitalCoords: [12.4989, 124.6377] },
+  { name: 'Samar',                 code: 'PH-WSA', countryCode: 'PH', capital: 'Catbalogan',             capitalCoords: [11.7753, 124.8861], aliases: ['Western Samar'] },
+  { name: 'Southern Leyte',        code: 'PH-SLE', countryCode: 'PH', capital: 'Maasin',                 capitalCoords: [10.1325, 124.8370] },
+  // Zamboanga Peninsula (Sulu rejoined it from Bangsamoro in 2024)
+  { name: 'Sulu',                  code: 'PH-SLU', countryCode: 'PH', capital: 'Jolo',                   capitalCoords: [6.0540, 121.0020] },
+  { name: 'Zamboanga del Norte',   code: 'PH-ZAN', countryCode: 'PH', capital: 'Dipolog',                capitalCoords: [8.5880, 123.3410] },
+  { name: 'Zamboanga del Sur',     code: 'PH-ZAS', countryCode: 'PH', capital: 'Pagadian',               capitalCoords: [7.8257, 123.4366] },
+  { name: 'Zamboanga Sibugay',     code: 'PH-ZSI', countryCode: 'PH', capital: 'Ipil',                   capitalCoords: [7.7844, 122.5861] },
+  // Northern Mindanao
+  { name: 'Bukidnon',              code: 'PH-BUK', countryCode: 'PH', capital: 'Malaybalay',             capitalCoords: [8.1575, 125.1278] },
+  { name: 'Camiguin',              code: 'PH-CAM', countryCode: 'PH', capital: 'Mambajao',               capitalCoords: [9.2510, 124.7160] },
+  { name: 'Lanao del Norte',       code: 'PH-LAN', countryCode: 'PH', capital: 'Tubod',                  capitalCoords: [8.0450, 123.7980] },
+  { name: 'Misamis Occidental',    code: 'PH-MSC', countryCode: 'PH', capital: 'Oroquieta',              capitalCoords: [8.4859, 123.8048] },
+  { name: 'Misamis Oriental',      code: 'PH-MSR', countryCode: 'PH', capital: 'Cagayan de Oro',         capitalCoords: [8.4542, 124.6319] },
+  // Davao Region
+  { name: 'Davao de Oro',          code: 'PH-COM', countryCode: 'PH', capital: 'Nabunturan',             capitalCoords: [7.6078, 125.9664], aliases: ['Compostela Valley'] },
+  { name: 'Davao del Norte',       code: 'PH-DAV', countryCode: 'PH', capital: 'Tagum',                  capitalCoords: [7.4478, 125.8078] },
+  { name: 'Davao del Sur',         code: 'PH-DAS', countryCode: 'PH', capital: 'Digos',                  capitalCoords: [6.7497, 125.3572] },
+  { name: 'Davao Occidental',      code: 'PH-DVO', countryCode: 'PH', capital: 'Malita',                 capitalCoords: [6.4100, 125.6100] },
+  { name: 'Davao Oriental',        code: 'PH-DAO', countryCode: 'PH', capital: 'Mati',                   capitalCoords: [6.9550, 126.2160] },
+  // Soccsksargen
+  { name: 'Cotabato',              code: 'PH-NCO', countryCode: 'PH', capital: 'Kidapawan',              capitalCoords: [7.0083, 125.0894], aliases: ['North Cotabato'] },
+  { name: 'Sarangani',             code: 'PH-SAR', countryCode: 'PH', capital: 'Alabel',                 capitalCoords: [6.1020, 125.2900] },
+  { name: 'South Cotabato',        code: 'PH-SCO', countryCode: 'PH', capital: 'Koronadal',              capitalCoords: [6.5031, 124.8472] },
+  { name: 'Sultan Kudarat',        code: 'PH-SUK', countryCode: 'PH', capital: 'Isulan',                 capitalCoords: [6.6294, 124.6050] },
+  // Caraga
+  { name: 'Agusan del Norte',      code: 'PH-AGN', countryCode: 'PH', capital: 'Cabadbaran',             capitalCoords: [9.1236, 125.5344] },
+  { name: 'Agusan del Sur',        code: 'PH-AGS', countryCode: 'PH', capital: 'Prosperidad',            capitalCoords: [8.6057, 125.9153] },
+  { name: 'Dinagat Islands',       code: 'PH-DIN', countryCode: 'PH', capital: 'San Jose',               capitalCoords: [10.0080, 125.5720], aliases: ['Dinagat'] },
+  { name: 'Surigao del Norte',     code: 'PH-SUN', countryCode: 'PH', capital: 'Surigao City',           capitalCoords: [9.7890, 125.4950] },
+  { name: 'Surigao del Sur',       code: 'PH-SUR', countryCode: 'PH', capital: 'Tandag',                 capitalCoords: [9.0783, 126.1986] },
+  // Bangsamoro
+  { name: 'Basilan',               code: 'PH-BAS', countryCode: 'PH', capital: 'Lamitan',                capitalCoords: [6.6500, 122.1300] },
+  { name: 'Lanao del Sur',         code: 'PH-LAS', countryCode: 'PH', capital: 'Marawi',                 capitalCoords: [8.0034, 124.2839] },
+  { name: 'Maguindanao del Norte', code: 'PH-MGN', countryCode: 'PH', capital: 'Datu Odin Sinsuat',      capitalCoords: [7.1900, 124.2100] },
+  { name: 'Maguindanao del Sur',   code: 'PH-MGS', countryCode: 'PH', capital: 'Buluan',                 capitalCoords: [6.7200, 124.7850] },
+  { name: 'Tawi-Tawi',             code: 'PH-TAW', countryCode: 'PH', capital: 'Bongao',                 capitalCoords: [5.0292, 119.7731], aliases: ['Tawi Tawi'] },
 
   // --- India (28 states + 8 union territories) ---
   // Self-hosted from geoBoundaries ADM1 (current boundaries): includes
